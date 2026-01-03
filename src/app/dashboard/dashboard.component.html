@@ -1,0 +1,13 @@
+
+<div class="container">
+  <h1>
+    Tasks <span>{{ today }}</span>
+  </h1>
+
+  <div class="grid">
+    <app-task-card
+      *ngFor="let cat of categories"
+      [category]="cat">
+    </app-task-card>
+  </div>
+</div>

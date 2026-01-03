@@ -1,0 +1,74 @@
+<div class="health-page">
+
+  
+
+  <div class="content">
+
+    <div class="left-box">
+  <div class="carousel">
+    <div class="carousel-track">
+        <img src="assets\health1.jpg" alt="Health"/> 
+           <img src="assets\health2.jpg" alt="Fitness" />
+          <img src="assets\health3.jpg" alt="Wellness" />
+           <img src="assets\health4.jpg" alt="Meditation" />
+           <img src="assets\health5.png" alt="Fruit"/>
+    </div>
+  </div>
+</div>
+
+    <!-- LEFT: EMPTY / FUTURE USE -->
+    <div class="left-box">
+      <!-- You can add content later -->
+    </div>
+    
+
+    <!-- MIDDLE: DAILY HABITS -->
+    <div class="middle-box">
+      
+
+      <!-- ADD DAILY HABIT -->
+      <div class="add-habit">
+        <input
+          [(ngModel)]="newDailyHabit"
+          placeholder="Add daily habit"
+          (keyup.enter)="addDailyHabit()"
+        />
+        <button class="icon-btn" (click)="addDailyHabit()">＋</button>
+      </div>
+
+      <!-- DAILY HABIT LIST -->
+      <div
+        class="habit"
+        *ngFor="let habit of defaultHabits"
+        [class.done]="habit.completedToday"
+      >
+        <span (click)="toggleDefaultHabit(habit)">
+          {{ habit.title }}
+        </span>
+
+        <button
+          class="delete-btn"
+          (click)="deleteDailyHabit(habit.id); $event.stopPropagation()"
+        >
+          🗑
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT: STREAK -->
+    <div class="streak">
+      <h3>7 Day Streak</h3>
+
+      <div class="streak-boxes">
+        <div
+          class="streak-box"
+          *ngFor="let day of streak"
+          [class.active]="day.completed"
+        ></div>
+      </div>
+    </div>
+
+    
+
+  </div>
+</div>

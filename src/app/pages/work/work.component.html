@@ -1,0 +1,41 @@
+<div class="page">
+ <h2 class="title">
+  💼 Work Tasks
+  <span class="count">({{ tasks.length }})</span>
+</h2>
+
+
+  <div class="add-task">
+    <input
+      [(ngModel)]="newTask"
+      placeholder="Add a new work task..."
+      (keyup.enter)="addTask()"
+    />
+    <button (click)="addTask()">➤</button>
+  </div>
+
+  <ul class="task-list">
+    <li *ngFor="let task of tasks" [class.done]="task.completed">
+      <div class="task-left">
+        <span class="task-title" (click)="toggleTask(task.id)">
+          {{ task.title }}
+        </span>
+        <small class="task-time">
+          {{ task.createdAt | date:'short' }}
+        </small>
+      </div>
+
+      <button
+        class="delete-btn"
+        (click)="deleteTask(task.id)"
+        title="Delete task"
+      >
+        ✕
+      </button>
+    </li>
+  </ul>
+
+  <p class="empty" *ngIf="tasks.length === 0">
+    No work tasks yet. Add one above 👆
+  </p>
+</div>

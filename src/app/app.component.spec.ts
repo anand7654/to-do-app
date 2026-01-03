@@ -1,10 +1,21 @@
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { ThemeService } from './services/theam.services';
+
+class MockThemeService {
+  getTheme() {
+    return 'light';
+  }
+  setTheme(theme: string) {}
+}
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
+      providers: [
+        { provide: ThemeService, useClass: MockThemeService }
+      ]
     }).compileComponents();
   });
 
@@ -14,16 +25,9 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'to-do-app' title`, () => {
+  it('should initialize with saved theme', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('to-do-app');
-  });
-
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, to-do-app');
+    expect(app.currentTheme).toBe('light');
   });
 });

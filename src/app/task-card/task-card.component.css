@@ -1,0 +1,32 @@
+.card {
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  font-size: 22px;
+}
+
+.info h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.info p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+.card {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+

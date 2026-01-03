@@ -1,0 +1,127 @@
+/* Page container */
+.page {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Add task bar */
+.add-task {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.add-task input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+}
+
+.add-task input:focus {
+  border-color: #4caf50;
+}
+
+.add-task button {
+  padding: 0 16px;
+  border-radius: 12px;
+  border: none;
+  background: #4caf50;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.add-task button:hover {
+  background: #43a047;
+}
+
+/* Task list */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Task card */
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  transition: transform 0.15s ease;
+}
+
+.task-list li:hover {
+  transform: scale(1.01);
+}
+
+/* Task left */
+.task-left {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Task title */
+.task-title {
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Completed task */
+.task-list li.done .task-title {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Time */
+.task-time {
+  font-size: 11px;
+  color: #999;
+  margin-top: 4px;
+}
+
+/* Delete button */
+.delete-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #e53935;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  color: #c62828;
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  color: #aaa;
+  margin-top: 30px;
+}
+.count {
+  font-size: 14px;
+  color: #666;
+  font-weight: normal;
+}
+
+
+

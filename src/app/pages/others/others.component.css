@@ -1,0 +1,142 @@
+
+.page {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+
+.title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+
+.add-task {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.add-task input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-task input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+}
+
+.add-task button {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #4caf50, #43a047);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.add-task button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(76, 175, 80, 0.4);
+}
+
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.task-list li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+
+.task-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.task-title:hover {
+  color: #4caf50;
+}
+
+
+.task-list li.done {
+  background: #f1f8f4;
+}
+
+.task-list li.done .task-title {
+  text-decoration: line-through;
+  color: #8a8a8a;
+}
+
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #e53935;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.delete-btn:hover {
+  color: #c62828;
+  transform: scale(1.15);
+}
+
+
+.empty {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  margin-top: 30px;
+}
+
+
+@media (max-width: 480px) {
+  .page {
+    padding: 14px;
+  }
+
+  .add-task input {
+    padding: 10px;
+  }
+
+  .task-list li {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,40 @@
+<div class="page">
+
+  <h3 >AddToCart</h3>
+
+  <!-- ADD ITEM -->
+  <div class="add-task">
+    <input
+      [(ngModel)]="newItem"
+      placeholder="Add item..."
+      (keyup.enter)="addItem()"
+    />
+    <button (click)="addItem()">＋</button>
+  </div>
+
+  <!-- ITEM LIST -->
+  <ul class="task-list">
+    <li
+      *ngFor="let item of items"
+      [class.done]="item.completed"
+    >
+      <span class="task-title" (click)="toggleItem(item)">
+        {{ item.title }}
+      </span>
+
+      <button
+        class="delete-btn"
+        (click)="deleteItem(item.id)"
+        title="Delete"
+      >
+        🗑
+      </button>
+    </li>
+  </ul>
+
+  <!-- EMPTY STATE -->
+  <p *ngIf="items.length === 0" class="empty">
+    No items added yet
+  </p>
+
+</div>

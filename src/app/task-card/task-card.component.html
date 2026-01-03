@@ -1,0 +1,11 @@
+<div class="card"
+     [style.background]="category.bgColor"
+     (click)="goToCategory()">
+
+  <div class="icon">{{ category.icon }}</div>
+
+  <div class="info">
+    <h3>{{ category.count }}</h3>
+    <p>{{ category.title }}</p>
+  </div>
+</div>
